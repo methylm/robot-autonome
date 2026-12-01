@@ -57,4 +57,15 @@ faire tableau des mesures
 - modele-latex/ -> modèle latex pour générer le rapport
 - resources/ -> dossier constructeur du robot, et la refonte du code pour notre projet
 
+#### LES BRANCHES DU PROJET
 
+- la branche principale [main]
+il s'agit de la branche de "présentation" du projet, code fonctionnel et documentation à jour
+
+- la branche liée à la rédaction de documents qui ne sont pas latex [documents-words]
+il s'agit de la branche utilisée pour rédiger certains documents ou livrables
+
+- la branche liée au développement du code refait [code-development]
+la branche de travail sur le code, développement, intégration, tests, documentation
+
+la rédaction du rapport en latex se fait au fur et à mesure dans la branche [code-developmen]
