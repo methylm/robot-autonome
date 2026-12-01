@@ -1,45 +1,51 @@
-#### SAE ROBOT AUTONOME
+# SAE ROBOT AUTONOME
 
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
 
-pour initialiser le projet :
+## 1. Pour initialiser le projet :
 
 - installez GIT
 - placer vous dans un dossier vierge 
 - ouvrer un terminal (dans votre IDE ou directement)
-- executer la commande "git clone https://github.com/methylm/robot-autonome.git"
+- executer la commande :
+```bash
+git clone https://github.com/methylm/robot-autonome.git
+```
 
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
+## 2. ORGANISATION DU CODE SOURCE
 
 le code initial du robot est dans "resources/ELEGOO TumbllerV1.1-2024.03.01-initial/Tumbller_Code_20240301"
 
 le code refait du robot est dans "resources/ELEGOO TUMBLLER 2026/firmware" (encore à réaliser)
 
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
-//////////////////////////////////////////////////////
+lien du dépôt du code initial :\
+[ELEGOO-TumbllerV1.1-Self-Balancing-Car-Tutorial](https://github.com/elegooofficial/ELEGOO-TumbllerV1.1-Self-Balancing-Car-Tutorial)
 
-lien du dépôt du code initial
-https://github.com/elegooofficial/ELEGOO-TumbllerV1.1-Self-Balancing-Car-Tutorial
+lien du dépôt privé :\
+[robot-autonome](https://github.com/methylm/robot-autonome)
 
-lien du dépôt privé
-https://github.com/methylm/robot-autonome
 
-///////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////
-RETOUR DU JALON 1
-///////////////////////////////////////////////////////////////////
+```text
+robot-autonome/
+│
+├── documents/
+│   └── Documents textuels relatifs au projet
+│       et à son avancement
+│
+├── modele-latex/
+│   └── Modèle LaTeX utilisé pour générer
+│       le rapport du projet
+│
+└── resources/
+    ├── Code et ressources fournis
+    │   par le constructeur du robot
+    │
+    └── Refonte du code source
+        destinée au projet SAE
+```
 
-couleur des références
-harmoniser les diagrammes
-(les faire plus simples ou conformes aux diagrammes habituels)
-
-mesurer le bus 5V
-en charge et en repos, à vide
-comment les bus 5v sont (propre ou dégeulasse)
-faire tableau des mesures
+## Jalon 1
+### Retour
+Retour après inspection du jalon 1 
+- couleur des références dans les diagramme
+- harmoniser les diagrammes (les faire plus simples ou conformes aux diagrammes habituels)
+- mesurer le bus I²C 5V
