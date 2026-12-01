@@ -1,0 +1,86 @@
+% FICHIER COMPILé DANS CE DOSSIER AVEC "latexmk -pdf", main.tex est le fichier maître à compiler
+% IMPERATIF : 
+% - remplir infos.tex pour la couverture
+% - remplir contenu.tex pour le rapport
+
+% {article} est la classe de document
+% 11pt est la taille de base du texte
+% a4paper est le format du papier utilisé dans ce document
+\documentclass[11pt,a4paper]{article}
+
+% Langue/typographie
+% fontenc charge le paquet d'encodage des polices, T1 est un encodage
+\usepackage[T1]{fontenc}
+
+% paquet de gestion des langues 
+% typographies françaises ici
+\usepackage[french]{babel}
+% charge la famille de polices Latin Modern
+\usepackage{lmodern}
+
+% Mise en page/images/liens PDF
+% {geometry} sélectionne le paquet de mise en page
+% margin règle les quatre marges et 2.5cm donne leur dimension en centimètres
+% {graphicx} charge les commandes d'insertion et de redimensionnement des images
+% {xcolor} charge les commandes de définition et d'application des couleurs
+% {fancyhdr} charge les commandes de personnalisation des en-têtes et des pieds de page
+% {lastpage} charge le paquet qui crée le repère LastPage sur la dernière page
+% {tabularray} charge des environnements de tableaux, dont tblr
+% {hyperref} charge la gestion des liens et des métadonnées du PDF
+% unicode active l'encodage Unicode des chaînes du PDF et hidelinks masque la décoration des liens
+% {Base/sommaire} désigne le fichier local Base/sommaire.sty, qui fournit \sommaire
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularray}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{Base/sommaire}
+
+% {rapport} donne son nom au style de page. La seconde accolade ouvre le bloc de réglages.
+% Les signes % en fin de ligne empêchent LaTeX de transformer les retours à la ligne en espaces.
+\fancypagestyle{rapport}{%
+  % {} donne un contenu vide. En l'absence de sélecteur entre crochets, ce réglage
+  % s'applique à toutes les zones d'en-tête et de pied de page.
+  \fancyhf{}%
+  % {\headrulewidth} désigne la commande qui donne l'épaisseur du trait sous l'en-tête.
+  % {0pt} fixe cette épaisseur à zéro point et masque le trait.
+  \renewcommand{\headrulewidth}{0pt}%
+  % [C] sélectionne le centre du pied de page. Les accolades contiennent le texte à afficher.
+  % Page et / sont littéraux. \thepage fournit le numéro courant et « \ » force l'espace avant /.
+  % \pageref*{LastPage} affiche le numéro associé au repère LastPage sans créer de lien.
+  \fancyfoot[C]{Page \thepage\ / \pageref*{LastPage}}%
+% Terminer la définition du style rapport.
+}
+
+% importe \Etudiant et commandes d'affichage depuis Base/etudiants.tex
+\input{Base/etudiants}
+% importe renseignements de la couverture et enregistre les étudiants depuis infos.tex
+\input{infos}
+
+% liste de réglages clé:valeur pour le document
+\hypersetup{
+  % titre du pdf importé depuis infos.tex
+  pdftitle   = {\TitreRapport},
+  % pchamp sujet du pdf, importé depuis infos.tex
+  pdfsubject = {\Matiere}
+}
+% récupère les noms dans la liste des étudiants.
+\RenseignerAuteursPDF
+
+% {document} est le nom de l'environnement principal
+% \begin ouvre la structure du document
+\begin{document}
+  % insère le fichier Base/page_de_garde.tex
+  \input{Base/page_de_garde}
+  % affiche la table des matières et remet la pagination à 1, pas besoin d'arguments
+  \sommaire
+  % cette ligne sélectionne un style de page pour le document
+  \pagestyle{rapport}
+  % contient la liste des fichiers des sections à insérer (contenu.tex)
+  \input{contenu}
+% termine le document
+\end{document}
+
+

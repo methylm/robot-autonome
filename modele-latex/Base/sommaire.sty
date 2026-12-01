@@ -1,0 +1,36 @@
+% on créée ici un paquet réutilisable
+% le format de latex est spécifié ici
+\NeedsTeXFormat{LaTeX2e}
+% {Base/sommaire} est le nom déclaré du paquet
+% Dans l'argument facultatif entre crochets, 2026/11/04 est la date de version au format
+% année/mois/jour et "Sommaire du template" est la description affichée dans le journal latex
+\ProvidesPackage{Base/sommaire}[2026/11/04 Sommaire du template]
+
+% {tocdepth} sélectionne le compteur de profondeur de la table des matières
+% {3} inclut les sections (1), les sous-sections (2) et les sous-sous-sections (3)
+\setcounter{tocdepth}{3}
+% \captionsfrench est la commande des intitulés français que \addto complète
+% L'accolade ouvre le bloc de code à y ajouter et le % supprime l'espace du retour à la ligne
+\addto\captionsfrench{%
+  % {\contentsname} désigne la commande qui fournit le titre de la table des matières
+  % {Sommaire} définit le nouveau titre
+  \renewcommand{\contentsname}{Sommaire}%
+}
+
+% {\sommaire} donne le nom de la commande. Le nombre d'arguments par défaut est zéro
+% Le contenu de cette commande est défini entre accolades
+\newcommand{\sommaire}{%
+  % termine la page et place les figures ou tableaux en attente
+  \clearpage
+  % {roman} choisit les chiffres romains minuscules. Le compteur est remis à 1, affiché (i)
+  \pagenumbering{roman}%
+  % lit les titres et numéros de page enregistrés dans le fichier .toc lors de la compilation 
+  \tableofcontents
+  % Le second \clearpage s'appelle sans argument et termine le sommaire avant le changement de numérotation.
+  \clearpage
+  % {arabic} choisit les chiffres arabes. Le compteur est de nouveau remis à 1
+  \pagenumbering{arabic}%
+  % fin de la définition de la commande
+}
+% met fin à la lecture de ce fichier.
+\endinput

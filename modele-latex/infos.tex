@@ -1,0 +1,33 @@
+% FICHIER DES INFORMATIONS DE LA PAGE DE GARDE
+% TOUT CE QUI EST ICI EST VISIBLE SUR LA PAGE DE GARDE
+
+% RAPPORT
+% Pour chaque \newcommand ci-dessous, la première accolade donne le nom à définir
+% et la seconde contient le texte renvoyé quand la commande est appelée
+% {\TitreRapport} nomme la commande du titre. {Titre} est le texte d'exemple
+% titre du PDF
+\newcommand{\TitreRapport}{Titre}
+% {\Matiere} donne la commande de la matière. {Matière} est le texte d'exemple
+% champ sujet du PDF
+\newcommand{\Matiere}{Matière}
+% {\DateRapport} donne la commande de la date. {Date remise} est le texte d'exemple
+% c'est la date qui doit figurer sur la couverture.
+\newcommand{\DateRapport}{Date remise}
+
+% FORMATION
+% {\Universite} nomme la commande de l'établissement
+% nom affiché sous les logos
+\newcommand{\Universite}{Université de Rouen Normandie}
+% {\Formation} nomme la commande du cursus
+% intitulé affiché en dessous du nom de l'université
+\newcommand{\Formation}{BUT Génie Electrique et Informatique Industrielle}
+% {\Groupe} donne la commande du groupe
+% affichée sous la liste des étudiants
+\newcommand{\Groupe}{Groupe B}
+% {\Encadrant} donne la commande de l'encadrant
+% affiché au-dessus de la date
+\newcommand{\Encadrant}{OLIVIER LATRY}
+
+% {PRENOM NOM} est le seul argument de \Etudiant. Remplacer cet exemple par le prénom
+% et le nom d'une personne. Chaque appel ajoute un étudiant à la couverture, et aussi aux auteurs du PDF
+\Etudiant{PRENOM NOM}
