@@ -50,3 +50,11 @@ faire tableau des mesures
 ///////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////
+
+#### HIERARCHIE DES FICHIERS DU PROJET
+
+- documents/ -> documents textuels relatifs au projet ou à son avancement
+- modele-latex/ -> modèle latex pour générer le rapport
+- resources/ -> dossier constructeur du robot, et la refonte du code pour notre projet
+
+
