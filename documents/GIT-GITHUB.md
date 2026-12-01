@@ -13,3 +13,8 @@ Git prévoit plein de mécanismes différents pour répondre à des situations b
 
 Github est la plateforme d'hébergement des projets (appelés "dépôts" git). On y crée un compte, puis on peut l'utiliser pour envoyer notre projet versionné avec git, dans un stockage distant, partageable avec d'autres personnes (publiquement ou de manière privée). Github permet de faire beaucoup plus que du stockage distant mais nous n'auront pas besoin d'autres mécaniques que cette plateforme met à disposition.
 Le dépôt du projet est partagé aux autres membres du groupe, ils pourront initialiser une version du projet distante, apporter des modifications dans les différentes branches, puis faire des "PULL-REQUEST" (abbrégées "PR") qui est la mécanique pour Github de dire "un utilisateur propose de pousser des modifications dans une branche" et le développeur du dépôt pourra voir les modifications proposées, décider quoi garder fichier par fichier ligne par ligne s'il y a des conflits (chevauchements ou modifications incompatibles nécessitant intégration manuelle). Si la PR est validée, les modifications proposées intègrent la branche dans un nouveau commit.
+
+#### PROCEDURES A CONNAITRE SI BESOIN
+
+(uniquement si nécéssaire "git reset --soft HEAD~1") git stash \ git pull \ git stash pop \ git add . \ git commit -m "...." \ git push origin
+
