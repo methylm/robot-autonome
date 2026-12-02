@@ -94,6 +94,17 @@ Un changement dans les domaines doit pouvoir se faire de manière directe, les b
 doivent pouvoir être modulaires, que ce soit étendre la communication IR/Bluetooth,
 l'enregistrement des données, un nouveau mode de fonctionnement, une nouvelle sécurité.
 
+Pour la séance 6, on va refactoriser le code. L'idée est que on copie tout le code initial, puis on isole le fichier
+principal Tumbller.ino. Un plan peut être précisé de la manière suivante :
+1. identifier quelles sont les responsabilités
+2. les isoler une par une, par exemple, prendre les consignes du sens de rotation du moteur, les isoler
+3. Ecrire un test de non-régression avant de commancer l'épuration
+4. Extraire des fonctions de calculs génériques, comme dans BalanceCar.h, maj de l'inclinaison,
+relevés des encodeurs, correction de la consigne de vitesse et de rotation
+5. Créer des diagrammes pour représenter la boucle d'éxécution des fonctions principales
+(d'abord pour le code initial)
+6. Identifier des constantes non nommées, et les faire remonter 
+
 
 
 

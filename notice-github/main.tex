@@ -1,0 +1,233 @@
+% !TEX root = ./main.tex
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+
+\geometry{
+    margin=2.5cm
+}
+
+\definecolor{gitblue}{RGB}{40,80,140}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{darkgray}{RGB}{70,70,70}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=gitblue,
+    urlcolor=gitblue
+}
+
+\lstdefinestyle{terminal}{
+    backgroundcolor=\color{lightgray},
+    basicstyle=\ttfamily\small,
+    frame=single,
+    rulecolor=\color{darkgray},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+\lstset{style=terminal}
+
+\begin{document}
+
+\title{\textbf{Organisation et utilisation du dépôt Git}}
+
+\author{
+    \begin{tabular}{l}
+        ALEXANDRE RENAUDON \\
+        THIBAULT GAUTHIER \\
+        ALEXIS TROMPE \\[0.5cm]
+        \textit{Groupe : } \\
+        \textit{BUT 2 GEII}
+    \end{tabular}
+}
+\date{\today}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Hiérarchie des fichiers du projet}
+Le projet est organisé autour de trois dossiers principaux :
+
+\begin{itemize}[leftmargin=*]
+    \item \texttt{documents/} : documents textuels relatifs au projet ou à son avancement.
+    \item \texttt{modele-latex/} : modèle LaTeX utilisé pour générer le rapport.
+    \item \texttt{resources/} : dossier contenant les ressources du constructeur du robot, ainsi que la refonte du code pour notre projet.
+\end{itemize}
+\section{Les branches du projet}
+Le dépôt est organisé en plusieurs branches, chacune ayant un rôle précis dans le développement et la documentation du projet.
+\subsection{Branche principale : \texttt{main}}
+Il s'agit de la branche de présentation du projet. Elle contient une version fonctionnelle du code ainsi qu'une documentation à jour.
+\subsection{Branche documentaire : \texttt{documents-words}}
+Cette branche est utilisée pour la rédaction de certains documents et livrables qui ne sont pas réalisés en LaTeX.
+\subsection{Branche de développement : \texttt{code-development}}
+
+Il s'agit de la branche de travail consacrée au code :
+\begin{itemize}[leftmargin=*]
+    \item développement ;
+    \item intégration ;
+    \item tests ;
+    \item documentation.
+\end{itemize}
+
+La rédaction du rapport en LaTeX est également effectuée au fur et à mesure de l'avancement du projet, directement dans cette branche.
+\section{Notice pour récupérer le projet sans connaître Git/GitHub}
+\subsection{Présentation de l'interface GitHub}
+Commencer par se rendre sur le site GitHub à l'aide du lien fourni, qui pointe vers le dépôt Git du projet de notre groupe.
+Sur cette page, plusieurs éléments importants sont à identifier :
+
+\begin{itemize}[leftmargin=*]
+    \item le sélecteur de branche, visible sur la page ;
+    \item la hiérarchie des fichiers et dossiers présents dans la branche sélectionnée ;
+    \item le fichier affiché en grand, dont le contenu est visible directement sur la page.
+\end{itemize}
+\subsection{Récupération du projet}
+Il existe principalement deux méthodes pour récupérer le projet.
+\subsubsection{Première méthode : utiliser \texttt{git clone}}
+Se placer dans un dossier vide, puis exécuter dans un terminal :
+\begin{lstlisting}
+git clone URL_DU_DEPOT
+\end{lstlisting}
+L'URL correspond à l'adresse du dépôt GitHub, à laquelle on peut ajouter \texttt{.git}.
+Il est également possible de récupérer cette adresse directement depuis le bouton vert \textbf{Code}, puis de copier le lien HTTPS proposé.
+Cette méthode permet de récupérer directement le dépôt et son historique Git.
+\subsubsection{Deuxième méthode : initialiser un dépôt local}
+Il est également possible de se placer dans un dossier et d'y initialiser un dépôt Git.
+Pour notre projet, il est préférable d'utiliser un dossier vide. Il est cependant possible d'intégrer un dépôt dans un projet Git déjà existant, notamment à l'aide de sous-modules ou de sous-arbres Git (\textit{submodules} et \textit{subtrees}). Ces méthodes ne seront pas détaillées ici.
+Dans le terminal, exécuter successivement les commandes suivantes :
+
+\begin{lstlisting}
+git init
+git remote add origin URL_DU_DEPOT
+git fetch
+git pull
+\end{lstlisting}
+Les fichiers du projet présents sur la branche par défaut du dépôt distant sont alors récupérés.
+
+\subsection{Création et sélection d'une branche de travail}
+
+La branche par défaut étant \texttt{main}, il est possible de créer une nouvelle branche à partir de celle-ci :
+\begin{lstlisting}
+git branch main nom-de-la-nouvelle-branche
+\end{lstlisting}
+Pour se déplacer sur cette nouvelle branche :
+
+\begin{lstlisting}
+git switch nom-de-la-nouvelle-branche
+\end{lstlisting}
+
+\subsection{Enregistrement et envoi des modifications}
+Une fois les modifications effectuées, il faut sélectionner les fichiers à enregistrer dans Git.
+Pour ajouter tous les fichiers modifiés :
+
+\begin{lstlisting}
+git add .
+\end{lstlisting}
+Ou pour ajouter un fichier précis :
+
+\begin{lstlisting}
+git add nom-du-fichier
+\end{lstlisting}
+
+Il faut ensuite créer un commit, qui correspond à un enregistrement des modifications :
+git commit -m Message décrivant les modifications
+
+\begin{lstlisting}
+git commit -m "Message decrivant les modifications"
+\end{lstlisting}
+
+Enfin, envoyer les modifications vers le dépôt distant :
+\begin{lstlisting}
+git push origin nom-de-la-branche
+\end{lstlisting}
+
+Il est également possible d'utiliser simplement \texttt{git push origin} lorsque la branche locale est déjà associée à une branche distante.
+
+\section{Gestion des fichiers ignorés par Git}
+Il est important de définir les fichiers et dossiers qui ne doivent pas être enregistrés dans l'arbre Git.
+Pour cela, il faut créer un fichier nommé \texttt{.gitignore} à la racine du projet, s'il n'existe pas déjà.
+Ce fichier doit contenir les chemins relatifs des fichiers ou dossiers à ignorer.
+
+\textbf{Attention :} pour que les règles du fichier soient prises en compte dans le dépôt distant, le fichier \texttt{.gitignore} doit lui-même être ajouté et enregistré dans Git :
+
+\begin{lstlisting}
+git add .gitignore
+git commit -m "Ajout du fichier gitignore"
+\end{lstlisting}
+
+\section{Commandes Git utiles}
+La plupart des problèmes rencontrés lors du développement sont réversibles. Il est donc utile de connaître les principales commandes Git pour pouvoir inspecter l'état du dépôt et revenir sur certaines modifications.
+Les commandes suivantes sont celles qu'il est conseillé de rechercher et de maîtriser en priorité. Elles disposent de nombreux paramètres permettant d'adapter leur comportement aux besoins.
+\subsection{Liste des commandes principales}
+\begin{lstlisting}
+git fetch
+git init
+git stash
+git stash pop
+git pull
+git push
+git push origin
+git remote
+git remote show
+git branch
+git branch -r
+git branch --list
+git reflog
+git reset
+git reset HEAD
+git reset --hard
+git add
+git rm
+\end{lstlisting}
+Attention. Bien vérifier l'utilisation de ces commandes et si elles doivent recevoir des paramètres supplémentaires.
+\subsection{Quelques précisions}
+\begin{itemize}[leftmargin=*]
+    \item \texttt{git fetch} : récupère les informations du dépôt distant sans modifier directement les fichiers de travail.
+    \item \texttt{git stash} : met temporairement de côté les modifications locales. La commande \texttt{git stash pop} permet de les réappliquer.
+    \item \texttt{git reflog} : permet de consulter l'historique des déplacements de la référence HEAD et de retrouver certaines opérations précédentes.
+    \item \texttt{git reset} : permet de déplacer la référence HEAD et de modifier l'état de l'index, voire des fichiers de travail selon les options utilisées.
+    \item \texttt{git reset --hard} : attention à cette option. Elle supprime les modifications locales non enregistrées dans un commit en réinitialisant l'index et les fichiers de travail à l'état du commit ciblé.
+    \item \texttt{git rm} : permet de supprimer un fichier du dépôt Git et de préparer cette suppression pour le prochain commit.
+\end{itemize}
+\subsection{Création de commandes personnalisées : les alias}
+Il est possible de créer ses propres commandes Git afin de simplifier certaines opérations ou de raccourcir les commandes fréquemment utilisées.
+Cela se fait grâce aux \textbf{alias Git}.
+Par exemple :
+
+\begin{lstlisting}
+git config --global alias.st status
+\end{lstlisting}
+Cette commande crée un nouvel alias \texttt{st}, qui permet d'exécuter :
+
+\begin{lstlisting}
+git st
+\end{lstlisting}
+À la place de :
+
+\begin{lstlisting}
+git status
+\end{lstlisting}
+Pour des commandes plus longues, il est possible de mettre l'instruction entre guillemets. Par exemple :
+
+\begin{lstlisting}
+git config --global alias.st "status --short"
+
+\end{lstlisting}
+La commande \texttt{git st} exécutera alors \texttt{git status --short}.
+\subsection{Gestion des fichiers trop volumineux}
+Dans le cas où des fichiers ajoutés au dépôt sont trop volumineux et ne peuvent pas être envoyés sur GitHub, il est possible d'utiliser le paquet \texttt{git-filter-repo}.
+Cet outil permet notamment de réécrire l'historique Git afin de retirer des fichiers volumineux du dépôt.
+Son utilisation nécessite toutefois de prendre certaines précautions, car elle modifie l'historique du dépôt.
+\end{document}
