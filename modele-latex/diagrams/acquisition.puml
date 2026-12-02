@@ -37,9 +37,9 @@ G4 --> IR
 G5 --> DIV
 
 IMU --> I2C : Données numériques
-ENC --> CPT : Impulsions
+ENC --> CPT : PWM
 US --> TEM : ECHO
-IR --> GPIO : Signaux logiques
+IR --> GPIO : Signale analogique 
 DIV --> ADC : Tension analogique
 
 @enduml
