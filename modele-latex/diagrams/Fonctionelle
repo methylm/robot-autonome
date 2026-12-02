@@ -1,0 +1,29 @@
+@startuml structurel
+
+title ELEGOO Tumbller V1.1 - Schéma Fonctionelle
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 30
+skinparam defaultFontSize 12
+
+rectangle "Tumbller V1.1" {
+
+    component "Batterie" as Ener 
+
+    component "Aquisition des donnée" as Aquisition 
+
+    component "Procesess" as PROC
+
+    component "Fonction motrice" as MOV
+    
+    Aquisition -right-> PROC
+    PROC -right-> MOV
+    Ener -up-> MOV
+    Ener -up-> PROC
+
+
+}
+
+@enduml
