@@ -14,9 +14,12 @@ trouver la bonne archithequeture pour le moment je pencherais pour quelque chose
 ```mermaid
 stateDiagram
   Consigne-->[*]
-  [*]-->P
-  [*]-->I
-  [*]-->D
+  state PID {
+    P
+    I
+    D
+}
+  [*]->PID
   P-->[+]
   I-->[+]
   D-->[+]
