@@ -10,7 +10,7 @@ Et prendre de notes sur les différents fonctionnement attendue et composant du 
 J’ai préparé le dépôt Git ainsi que quelques documents LaTeX
 
 ### Alexendre RENAUDON :
-
+Lors que la première séance nous avons pris connaissance du sujet et de la documentation fournit par le constructeur 
 
 ## Séance 2          ------------------------------------------------
 
@@ -22,6 +22,8 @@ Mais nous avons aussi commencer a réfléchir au diffèrent protocole pour mesur
 J’ai commencé à réaliser le diagramme représentant la chaîne d’énergie et la chaîne d’information du robot.
 
 ### Alexendre RENAUDON :
+Prise en main du programme et récupération de la documentation nécessaire au tester 
+mesure. Opération des premier teste et mesure.
 
 
 ## Séance 3          ------------------------------------------------
@@ -33,7 +35,8 @@ Lors de la séance précédente, nous avons observé et mesuré le signal PWM qu
 J’ai étudié une partie du code et commencé à la commenter pour en expliquer le fonctionnement.
 
 ### Alexendre RENAUDON :
-
+Réalisation des derniers mesures (endurance durée 30 min). Rédaction d’un PV de réception 
+et test du matériel. Et animation du code .
 
 ## Séance 4          ------------------------------------------------
 
